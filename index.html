@@ -1,0 +1,1170 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vernacular Risk-Translator | India's Future Tycoons Prototype</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tesseract.js v5 via CDN for 100% client-side browser OCR -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hindi-text {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+    button, label[for], input[type="range"] {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    /* Custom Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #f59e0b;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #f59e0b;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
+    }
+
+    /* Animated Audio Waveform Bars */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      transform-origin: center;
+      transform: scaleY(0.35);
+      transition: transform 0.2s ease;
+    }
+    .speaking .wave-bar {
+      animation: wavePulse 0.85s ease-in-out infinite;
+    }
+    .speaking .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .speaking .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .speaking .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+    .speaking .wave-bar:nth-child(5) { animation-delay: 0.18s; }
+    .speaking .wave-bar:nth-child(6) { animation-delay: 0.42s; }
+    .speaking .wave-bar:nth-child(7) { animation-delay: 0.08s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Fintech Trust Header -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold shadow-inner shrink-0">
+          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">Vernacular Risk-Translator</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              IFT TOP 400 MVP
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-300 mt-1">Reverse Scam &amp; Loss Simulator • Built in Ranchi</p>
+        </div>
+      </div>
+
+      <!-- Trust & Privacy Badge -->
+      <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px]">
+        <span class="inline-flex items-center gap-1.5 bg-emerald-950 text-emerald-300 border border-emerald-600/60 px-2.5 py-1 rounded-full font-semibold">
+          <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
+          <span>100% On-Device Processing — No documents uploaded or saved to any server</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Sub-banner highlighting Deterministic Math + CA Inter Finalist Review -->
+    <div class="bg-slate-800/95 border-t border-slate-700/70 px-4 py-1.5">
+      <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+        <span class="flex items-center gap-1.5 font-medium text-amber-300">
+          <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+          Deterministic Financial Formula Engine (Reviewed by a CA Inter Finalist)
+        </span>
+        <span class="text-slate-400">Team Ranchi • TATA ClassEdge &amp; ENpower IFT</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- STEP 1: Input Mode Switcher Card -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden relative z-10">
+      <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Step 1 • Select or Scan Document</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">What are you about to sign or invest in?</h2>
+        </div>
+
+        <!-- Privacy PII Redaction Toggle -->
+        <label for="privacyToggle" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-xl border border-slate-200 transition select-none">
+          <input type="checkbox" id="privacyToggle" checked class="sr-only peer" />
+          <div class="w-8 h-4 bg-slate-300 peer-checked:bg-emerald-600 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-3 after:h-3 after:rounded-full after:transition-all peer-checked:after:translate-x-4"></div>
+          <span class="text-xs font-semibold text-slate-700 flex items-center gap-1">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5 text-emerald-600"></i> Auto-Mask ID/Phone
+          </span>
+        </label>
+      </div>
+
+      <!-- 3 Clear Clickable Input Tabs -->
+      <div class="grid grid-cols-3 bg-slate-100 border-b border-slate-200 p-1.5 gap-1.5" role="tablist">
+        <button type="button" id="tabBtn-presets" data-tab="presets" role="tab" aria-selected="true"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0 pointer-events-none"></i>
+          <span class="pointer-events-none">1. Sample Scenarios</span>
+        </button>
+
+        <button type="button" id="tabBtn-ocr" data-tab="ocr" role="tab" aria-selected="false"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+          <i data-lucide="camera" class="w-4 h-4 shrink-0 pointer-events-none"></i>
+          <span class="pointer-events-none">2. Scan Photo (OCR)</span>
+        </button>
+
+        <button type="button" id="tabBtn-paste" data-tab="paste" role="tab" aria-selected="false"
+          class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition">
+          <i data-lucide="file-text" class="w-4 h-4 shrink-0 pointer-events-none"></i>
+          <span class="pointer-events-none">3. Paste Fine Print</span>
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: Sample Scenarios -->
+      <div id="panel-presets" class="tab-panel p-4 sm:p-5 space-y-3">
+        <p class="text-xs text-slate-500">Tap any real-world financial document below to simulate hidden traps immediately:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Scenario A: Personal / Kirana Loan Trap -->
+          <button type="button" id="presetCard-loan" data-preset="loan"
+            class="preset-card text-left p-3.5 rounded-xl border-2 border-slate-900 bg-slate-900/5 transition hover:border-slate-700 flex flex-col justify-between">
+            <div class="pointer-events-none">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">LOAN TRAP</span>
+                <span class="preset-status-badge text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white">Selected</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">Personal / Kirana Loan Trap</h3>
+              <p class="text-[11px] text-slate-600 mt-1">Hidden 3% monthly compounding penal interest + ₹750 bounce fee per missed EMI.</p>
+            </div>
+            <span class="pointer-events-none mt-2.5 text-[11px] font-bold text-slate-900 inline-flex items-center gap-1">
+              Simulate Scenario →
+            </span>
+          </button>
+
+          <!-- Scenario B: Mutual Fund Exit Load & Lock-In -->
+          <button type="button" id="presetCard-fund" data-preset="fund"
+            class="preset-card text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white transition hover:border-slate-400 flex flex-col justify-between">
+            <div class="pointer-events-none">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-800">LOCK-IN FEE</span>
+                <span class="preset-status-badge text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Tap to Select</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">Mutual Fund Exit Load &amp; Lock-In</h3>
+              <p class="text-[11px] text-slate-600 mt-1">1.5% exit load + 3-year ELSS/lock-in penalty on early redemption.</p>
+            </div>
+            <span class="pointer-events-none mt-2.5 text-[11px] font-semibold text-slate-600 inline-flex items-center gap-1">
+              Simulate Scenario →
+            </span>
+          </button>
+
+          <!-- Scenario C: Telegram "Guaranteed F&O" Scam -->
+          <button type="button" id="presetCard-scam" data-preset="scam"
+            class="preset-card text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white transition hover:border-slate-400 flex flex-col justify-between">
+            <div class="pointer-events-none">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 text-red-700">SCAM ALERT</span>
+                <span class="preset-status-badge text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Tap to Select</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">Telegram "Guaranteed F&amp;O" Scam</h3>
+              <p class="text-[11px] text-slate-600 mt-1">Fake 40% weekly return pitch with 10x leverage wipeout risk.</p>
+            </div>
+            <span class="pointer-events-none mt-2.5 text-[11px] font-semibold text-slate-600 inline-flex items-center gap-1">
+              Simulate Scenario →
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 2: Scan Photo (OCR) -->
+      <div id="panel-ocr" class="tab-panel hidden p-4 sm:p-5 space-y-4">
+        <div class="border-2 border-dashed border-slate-300 rounded-2xl p-5 text-center bg-slate-50 hover:bg-slate-100/80 transition">
+          <div class="w-12 h-12 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center mx-auto mb-2.5">
+            <i data-lucide="scan-line" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Upload Contract Photo or Telegram Screenshot</h3>
+          <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+            Runs <strong>Tesseract.js OCR</strong> locally inside your browser. Your photo never leaves your phone.
+          </p>
+
+          <!-- Explicit clickable label linked to file input -->
+          <input type="file" id="ocrFileInput" accept="image/*" class="hidden" />
+          <label for="ocrFileInput"
+            class="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow transition">
+            <i data-lucide="upload" class="w-4 h-4 text-amber-400"></i>
+            <span>Choose Image or Take Photo</span>
+          </label>
+        </div>
+
+        <!-- Uploaded Image Thumbnail Preview -->
+        <div id="ocrImagePreviewBox" class="hidden flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <img id="ocrImageThumb" src="" alt="Uploaded document preview" class="w-16 h-16 object-cover rounded-lg border border-slate-300 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p id="ocrFileName" class="text-xs font-bold text-slate-900 truncate">document.jpg</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Processed locally on your device</p>
+          </div>
+        </div>
+
+        <!-- Live OCR Progress Indicator -->
+        <div id="ocrProgressBox" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-amber-900">
+            <span id="ocrStatusText">Initializing local OCR engine...</span>
+            <span id="ocrPercentText">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-amber-200 rounded-full overflow-hidden">
+            <div id="ocrProgressBar" class="h-full bg-amber-600 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Extracted OCR Text Box -->
+        <div id="ocrResultBox" class="hidden space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-700 flex items-center gap-1">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Extracted Text (Editable):
+            </span>
+            <button type="button" id="reanalyzeOcrBtn" class="text-xs font-bold text-slate-900 underline hover:text-amber-700">
+              Re-Analyze Text
+            </button>
+          </div>
+          <textarea id="ocrExtractedText" rows="3" class="w-full text-xs p-3 rounded-xl border border-slate-300 bg-white font-mono text-slate-800 focus:outline-none focus:border-slate-900"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 3: Paste Fine Print -->
+      <div id="panel-paste" class="tab-panel hidden p-4 sm:p-5 space-y-3">
+        <label for="customFinePrint" class="block text-xs font-bold text-slate-700">
+          Paste or edit any English loan clause, mutual fund note, or Telegram/WhatsApp pitch:
+        </label>
+        <textarea id="customFinePrint" rows="4"
+          class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-slate-900 transition">Borrower Rahul Verma (Mob: 9876543210, PAN: ABCDE1234F, Aadhaar: 4512 8890 3312) takes Rs 50,000 personal loan. Delayed EMI attracts 3% monthly compounding penal interest plus Rs 750 bounce fee per missed installment.</textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500 flex items-center gap-1">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+            Detects loan, EMI, exit load, lock-in &amp; Telegram scam keywords automatically.
+          </span>
+          <button type="button" id="analyzeCustomBtn"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
+            <i data-lucide="search-check" class="w-4 h-4 text-amber-400"></i>
+            <span>Translate &amp; Simulate Risk</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Privacy Masking & Extracted Clause Preview -->
+      <div class="bg-slate-50 border-t border-slate-200 px-4 py-3.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+            <i data-lucide="file-scan" class="w-3.5 h-3.5 text-slate-700"></i>
+            Live Privacy-Masked Clause Preview
+          </span>
+          <span id="piiBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+            PII Auto-Masking: ON
+          </span>
+        </div>
+        <div id="maskedTextPreview" class="text-xs text-slate-800 font-mono bg-white p-3 rounded-xl border border-slate-200 leading-relaxed break-words"></div>
+        <!-- Highlighted Red-Flag Keyword Badges -->
+        <div id="detectedKeywordBadges" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Deterministic Financial Formula Engine (Interactive Rupee Simulator) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-5 relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Step 2 • Deterministic Financial Formula Engine</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Real-Life Rupee Impact Simulator</h2>
+        </div>
+        <span id="scenarioTag" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">
+          Personal / Kirana Loan Trap
+        </span>
+      </div>
+
+      <!-- Interactive Range Sliders -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <!-- Slider 1: Principal / Investment Amount -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="amountSlider" id="amountLabel" class="text-xs font-bold text-slate-700">
+              Loan Principal Amount
+            </label>
+            <span id="amountDisplay" class="text-sm font-extrabold text-slate-900 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">
+              ₹50,000
+            </span>
+          </div>
+          <input type="range" id="amountSlider" min="10000" max="500000" step="5000" value="50000" class="w-full" />
+          <div class="flex justify-between text-[10px] font-semibold text-slate-400">
+            <span>₹10,000</span>
+            <span>₹2,50,000</span>
+            <span>₹5,00,000</span>
+          </div>
+        </div>
+
+        <!-- Slider 2: Risk Trigger -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="triggerSlider" id="triggerLabel" class="text-xs font-bold text-slate-700">
+              Missed EMIs (Late Months)
+            </label>
+            <span id="triggerDisplay" class="text-sm font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-lg border border-amber-300">
+              2 Missed EMIs
+            </span>
+          </div>
+          <input type="range" id="triggerSlider" min="0" max="6" step="1" value="2" class="w-full" />
+          <div id="triggerRangeTicks" class="flex justify-between text-[10px] font-semibold text-slate-400">
+            <span>0 EMIs</span>
+            <span>3 EMIs</span>
+            <span>6 EMIs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Best Case vs. Worst Case Result Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- GREEN CARD: Best Case -->
+        <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/80 p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wide text-emerald-800">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                Best Case (Disciplined / Safe)
+              </span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 shrink-0">No Penalty</span>
+            </div>
+            <div id="bestCaseAmount" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-2">₹59,000</div>
+            <p id="bestCaseDesc" class="text-xs text-emerald-800 mt-1 leading-relaxed"></p>
+          </div>
+          <div class="pt-2 border-t border-emerald-200 flex items-center justify-between text-[11px] font-semibold text-emerald-900">
+            <span id="bestCaseSubLabel">Standard Cost:</span>
+            <span id="bestCaseSubValue" class="font-bold">₹9,000</span>
+          </div>
+        </div>
+
+        <!-- RED CARD: Worst Case -->
+        <div class="rounded-2xl border-2 border-red-300 bg-red-50/90 p-4 flex flex-col justify-between space-y-3 shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wide text-red-800">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-red-600 shrink-0"></i>
+                Worst Case (Hidden Trap Triggered)
+              </span>
+              <span id="worstCaseBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-red-600 text-white shrink-0">HIGH RISK</span>
+            </div>
+            <div id="worstCaseAmount" class="text-2xl sm:text-3xl font-extrabold text-red-700 mt-2">₹66,420</div>
+            <p id="worstCaseDesc" class="text-xs text-red-900 mt-1 leading-relaxed"></p>
+          </div>
+          <div class="pt-2 border-t border-red-200 flex items-center justify-between text-xs font-bold text-red-900">
+            <span id="worstCaseLossLabel">Extra Hidden Loss:</span>
+            <span id="worstCaseLossValue" class="text-sm font-extrabold text-red-700">₹7,420</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detected Red Flags Breakdown -->
+      <div class="space-y-2.5 pt-1">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+          <i data-lucide="flag" class="w-3.5 h-3.5 text-red-600"></i>
+          Plain-Language Trap Breakdown
+        </h3>
+        <div id="redFlagsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Spoken Regional Output (Simple Conversational Hindi) -->
+    <section id="audioCard" class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white rounded-2xl shadow-md border border-slate-700 p-4 sm:p-5 space-y-4 relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500 text-slate-950">
+            Step 3 • Spoken Regional Output
+          </span>
+          <span id="voiceStatusBadge" class="text-[11px] text-emerald-300 font-medium flex items-center gap-1">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Simple Hindi Voice (hi-IN)
+          </span>
+        </div>
+
+        <!-- Animated Audio Waveform -->
+        <div id="waveformBox" class="flex items-center gap-1 h-6 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700" aria-hidden="true">
+          <span class="wave-bar w-1 h-4 bg-amber-400 rounded-full"></span>
+          <span class="wave-bar w-1 h-4 bg-amber-400 rounded-full"></span>
+          <span class="wave-bar w-1 h-4 bg-amber-400 rounded-full"></span>
+          <span class="wave-bar w-1 h-4 bg-amber-400 rounded-full"></span>
+          <span class="wave-bar w-1 h-4 bg-amber-400 rounded-full"></span>
+          <span class="wave-bar w-1 h-4 bg-amber-400 rounded-full"></span>
+          <span class="wave-bar w-1 h-4 bg-amber-400 rounded-full"></span>
+        </div>
+      </div>
+
+      <!-- Conversational Hindi Script Display -->
+      <div class="bg-slate-800/95 border border-slate-700 rounded-xl p-3.5 sm:p-4">
+        <p id="hindiSpeechText" class="hindi-text text-sm sm:text-base font-semibold text-amber-50 leading-relaxed"></p>
+      </div>
+
+      <!-- Audio Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" id="playHindiBtn"
+            class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition">
+            <i id="playIcon" data-lucide="play" class="w-4 h-4 fill-current pointer-events-none"></i>
+            <span id="playBtnLabel" class="pointer-events-none">सुनें (Listen in Simple Hindi)</span>
+          </button>
+
+          <button type="button" id="stopHindiBtn"
+            class="hidden inline-flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            <i data-lucide="square" class="w-3.5 h-3.5 fill-current pointer-events-none"></i>
+            <span class="pointer-events-none">Stop</span>
+          </button>
+        </div>
+
+        <span class="text-[11px] text-slate-400">
+          Everyday spoken Hindi • Zero confusing legal words
+        </span>
+      </div>
+    </section>
+
+    <!-- Non-blocking Toast Message -->
+    <div id="toastBanner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 max-w-md w-[92%]">
+      <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0"></i>
+      <span id="toastMessage"></span>
+    </div>
+
+  </main>
+
+  <!-- Footer Disclaimer -->
+  <footer class="max-w-3xl w-full mx-auto px-4 py-5 text-center text-[11px] text-slate-500 space-y-2">
+    <p class="font-semibold text-slate-700">Vernacular Risk-Translator • Built by Team Ranchi for TATA ClassEdge &amp; ENpower India's Future Tycoons</p>
+    <p class="text-[11px] font-medium text-slate-700 bg-slate-200/80 border border-slate-300 rounded-xl px-3.5 py-2 inline-block">
+      Prototype simulation for educational awareness only — not certified financial or Chartered Accountant advice.
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 1. REAL-WORLD SCENARIO DEFINITIONS
+      // =========================================================================
+      const PRESETS = {
+        loan: {
+          id: 'loan',
+          tag: 'Personal / Kirana Loan Trap',
+          amountLabel: 'Loan Principal Amount',
+          amountMin: 10000,
+          amountMax: 500000,
+          amountStep: 5000,
+          defaultAmount: 50000,
+          triggerLabel: 'Missed EMIs (Late Months)',
+          triggerMin: 0,
+          triggerMax: 6,
+          triggerStep: 1,
+          defaultTrigger: 2,
+          triggerTicks: ['0 EMIs', '3 EMIs', '6 EMIs'],
+          rawText:
+            'LOAN AGREEMENT CLAUSE 4.2: Borrower Vikash Kumar (Mob: 9835124890, PAN: BNZPK4821M, Aadhaar: 4589 2310 8841) avails Rs 50,000 loan at 18% flat interest p.a. for 12 months. Delay in EMI payment attracts 3% monthly compounding penal interest on overdue balance plus Rs 750 ECS/NACH bounce fee per missed installment.',
+          redFlags: [
+            {
+              title: '3% Monthly Compounding Penal Interest (36%+ Yearly)',
+              en: 'A 3% monthly fine compounds on overdue dues every month you miss an EMI.',
+              hi: 'किस्त छूटने पर हर महीने 3% पेनल्टी के ऊपर पेनल्टी जुड़ती है—छोटी रकम भी तेज़ी से बड़ा कर्ज़ बन जाती है।'
+            },
+            {
+              title: '₹750 Auto-Debit Bounce Fee Per Missed EMI',
+              en: 'Even if your bank balance is ₹10 short on EMI date, ₹750 bounce charge is added every time.',
+              hi: 'किस्त की तारीख पर खाते में ₹10 भी कम हुए, तो हर बार ₹750 बाउंस चार्ज अलग से कटेगा।'
+            },
+            {
+              title: 'Flat Interest Rate Illusion (18% Flat ≈ 32% Effective)',
+              en: 'Interest is calculated on the full initial loan even after you have already paid back half.',
+              hi: 'आधा लोन चुकाने के बाद भी आपसे पूरे शुरुआती लोन पर ब्याज वसूला जा रहा है।'
+            }
+          ]
+        },
+        fund: {
+          id: 'fund',
+          tag: 'Mutual Fund Exit Load & Lock-In',
+          amountLabel: 'Investment Amount (₹)',
+          amountMin: 10000,
+          amountMax: 500000,
+          amountStep: 5000,
+          defaultAmount: 50000,
+          triggerLabel: 'Early Redemption Month',
+          triggerMin: 1,
+          triggerMax: 36,
+          triggerStep: 1,
+          defaultTrigger: 8,
+          triggerTicks: ['Month 1', 'Month 18', 'Month 36'],
+          rawText:
+            'MUTUAL FUND / ELSS SCHEME NOTE: Investor Sunita Devi (Aadhaar: 6210 4491 7720, PAN: CKLPS9102R, Mob: 9431109822) invests Rs 50,000. Subject to 3-year ELSS lock-in restriction; premature redemption or withdrawal before 12 months attracts 1.5% exit load plus 8% early lock-in breach / discontinuance deduction.',
+          redFlags: [
+            {
+              title: '1.5% Exit Load + 3-Year Lock-In Penalty',
+              en: 'Withdrawing early during an emergency triggers 1.5% exit load plus early lock-in penalty.',
+              hi: 'अगर 3 साल के लॉक-इन से पहले इमरजेंसी में अपना ही पैसा निकाला, तो 1.5% एग्जिट लोड और पेनल्टी सीधे कट जाएगी।'
+            },
+            {
+              title: 'Forced Illiquidity During Family Emergencies',
+              en: 'Your savings stay frozen until lock-in ends even if you urgently need cash.',
+              hi: 'लॉक-इन पूरा होने तक आपका पैसा फंसा रहता है—ज़्यादा जल्दी निकालने पर एक्स्ट्रा नुकसान उठाना पड़ेगा।'
+            }
+          ]
+        },
+        scam: {
+          id: 'scam',
+          tag: 'Telegram "Guaranteed F&O" Scam',
+          amountLabel: 'Trading Capital Risked (₹)',
+          amountMin: 10000,
+          amountMax: 500000,
+          amountStep: 5000,
+          defaultAmount: 50000,
+          triggerLabel: 'Leverage Multiplier (1x–10x)',
+          triggerMin: 1,
+          triggerMax: 10,
+          triggerStep: 1,
+          defaultTrigger: 10,
+          triggerTicks: ['1x Safe', '5x Risky', '10x Wipeout'],
+          rawText:
+            'TELEGRAM VIP BANKNIFTY CALLS (Admin: @JackpotRanchi, Mob: 8877665544): Guaranteed 40% weekly return! Turn Rs 50,000 into Rs 70,000 every week using 10x options leverage. 100% sure-shot F&O tip—pay Rs 4,999 VIP entry fee now.',
+          redFlags: [
+            {
+              title: '"Guaranteed 40% Weekly Return" = 100% Scam',
+              en: 'No genuine advisor can guarantee weekly returns in Futures & Options (F&O).',
+              hi: 'शेयर बाज़ार में हर हफ्ते 40% पक्का मुनाफ़ा कोई नहीं दिला सकता—‘गारंटी’ लिखने वाला हर चैनल फ्रॉड है।'
+            },
+            {
+              title: '10x Leverage Total Wipeout Trap',
+              en: 'At 10x leverage, just a 10% market drop wipes out 100% of your capital in minutes.',
+              hi: '10 गुना उधार (लेवरेज) पर बाज़ार सिर्फ 10% उल्टा घूमते ही आपकी पूरी रकम मिनटों में डूब जाएगी।'
+            },
+            {
+              title: 'Fake Profit Screenshots & Upfront VIP Fee',
+              en: 'Scammers edit profit screenshots to collect upfront fees while users bear all trading losses.',
+              hi: 'नकली मुनाफ़े के स्क्रीनशॉट दिखाकर आपसे फीस ली जाती है; सारा नुकसान सिर्फ आपकी जेब से जाएगा।'
+            }
+          ]
+        }
+      };
+
+      // =========================================================================
+      // 2. APPLICATION STATE & ELEMENT REFERENCES
+      // =========================================================================
+      let currentMode = 'loan';
+      let currentRawText = PRESETS.loan.rawText;
+      let currentHindiScript = '';
+      let isSpeaking = false;
+      let toastTimer = null;
+
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      const presetCards = document.querySelectorAll('.preset-card');
+
+      const privacyToggle = document.getElementById('privacyToggle');
+      const piiBadge = document.getElementById('piiBadge');
+      const maskedTextPreview = document.getElementById('maskedTextPreview');
+      const detectedKeywordBadges = document.getElementById('detectedKeywordBadges');
+
+      const amountSlider = document.getElementById('amountSlider');
+      const amountLabel = document.getElementById('amountLabel');
+      const amountDisplay = document.getElementById('amountDisplay');
+      const triggerSlider = document.getElementById('triggerSlider');
+      const triggerLabel = document.getElementById('triggerLabel');
+      const triggerDisplay = document.getElementById('triggerDisplay');
+      const triggerRangeTicks = document.getElementById('triggerRangeTicks');
+
+      const scenarioTag = document.getElementById('scenarioTag');
+      const bestCaseAmount = document.getElementById('bestCaseAmount');
+      const bestCaseDesc = document.getElementById('bestCaseDesc');
+      const bestCaseSubLabel = document.getElementById('bestCaseSubLabel');
+      const bestCaseSubValue = document.getElementById('bestCaseSubValue');
+      const worstCaseBadge = document.getElementById('worstCaseBadge');
+      const worstCaseAmount = document.getElementById('worstCaseAmount');
+      const worstCaseDesc = document.getElementById('worstCaseDesc');
+      const worstCaseLossLabel = document.getElementById('worstCaseLossLabel');
+      const worstCaseLossValue = document.getElementById('worstCaseLossValue');
+      const redFlagsList = document.getElementById('redFlagsList');
+
+      const hindiSpeechText = document.getElementById('hindiSpeechText');
+      const playHindiBtn = document.getElementById('playHindiBtn');
+      const stopHindiBtn = document.getElementById('stopHindiBtn');
+      const playIcon = document.getElementById('playIcon');
+      const playBtnLabel = document.getElementById('playBtnLabel');
+      const voiceStatusBadge = document.getElementById('voiceStatusBadge');
+      const waveformBox = document.getElementById('waveformBox');
+
+      const ocrFileInput = document.getElementById('ocrFileInput');
+      const ocrImagePreviewBox = document.getElementById('ocrImagePreviewBox');
+      const ocrImageThumb = document.getElementById('ocrImageThumb');
+      const ocrFileName = document.getElementById('ocrFileName');
+      const ocrProgressBox = document.getElementById('ocrProgressBox');
+      const ocrProgressBar = document.getElementById('ocrProgressBar');
+      const ocrStatusText = document.getElementById('ocrStatusText');
+      const ocrPercentText = document.getElementById('ocrPercentText');
+      const ocrResultBox = document.getElementById('ocrResultBox');
+      const ocrExtractedText = document.getElementById('ocrExtractedText');
+      const reanalyzeOcrBtn = document.getElementById('reanalyzeOcrBtn');
+
+      const customFinePrint = document.getElementById('customFinePrint');
+      const analyzeCustomBtn = document.getElementById('analyzeCustomBtn');
+
+      // =========================================================================
+      // 3. HELPER UTILITIES (FORMATTING, PII MASKING, KEYWORD HIGHLIGHTING)
+      // =========================================================================
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        document.getElementById('toastMessage').textContent = msg;
+        banner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
+      }
+
+      function maskSensitiveData(text) {
+        if (!privacyToggle.checked) return text;
+        return text
+          // Mask 12-digit Aadhaar numbers (with or without spaces/hyphens)
+          .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, 'XXXX-XXXX-XXXX')
+          // Mask 10-character PAN numbers (ABCDE1234F)
+          .replace(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/gi, 'XXXXX0000X')
+          // Mask 10-digit Indian mobile numbers (with optional +91)
+          .replace(/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/g, '+91-XXXXXX0000');
+      }
+
+      function escapeHTML(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function updateClausePreview(rawText) {
+        currentRawText = rawText;
+        const masked = maskSensitiveData(rawText);
+
+        // Highlight financial risk keywords in soft red badges inside preview
+        const riskPattern = /\b(penal interest|penal|penalty|compounding|bounce fee|bounce charge|late|overdue|default|exit load|lock-in|lock in|discontinuance|guaranteed|leverage|f&o|wipeout|18% flat|3% monthly|1\.5%|10x)\b/gi;
+        const highlightedHTML = escapeHTML(masked).replace(
+          riskPattern,
+          (match) => `<span class="inline-block bg-red-100 text-red-800 border border-red-200 font-bold px-1.5 py-0.2 rounded">${match}</span>`
+        );
+        maskedTextPreview.innerHTML = highlightedHTML;
+
+        // Extract unique detected risk keywords as summary pills
+        const found = Array.from(
+          new Set((masked.match(riskPattern) || []).map((k) => k.toUpperCase()))
+        );
+        if (found.length > 0) {
+          detectedKeywordBadges.innerHTML =
+            `<span class="text-[10px] font-bold text-slate-500 mr-1">Detected Triggers:</span>` +
+            found
+              .map(
+                (kw) =>
+                  `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">${kw}</span>`
+              )
+              .join('');
+        } else {
+          detectedKeywordBadges.innerHTML =
+            `<span class="text-[10px] font-semibold text-slate-500">Standard financial terms scanned.</span>`;
+        }
+      }
+
+      // =========================================================================
+      // 4. TAB SWITCHING & SCENARIO SELECTION (100% RELIABLE CLICK/TAP)
+      // =========================================================================
+      function switchTab(tabKey) {
+        stopHindiAudio();
+        tabButtons.forEach((btn) => {
+          const isTarget = btn.dataset.tab === tabKey;
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+          if (isTarget) {
+            btn.className =
+              'tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition';
+          } else {
+            btn.className =
+              'tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white transition';
+          }
+        });
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `panel-${tabKey}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      function selectPreset(presetKey, customTextOverride = null) {
+        const cfg = PRESETS[presetKey] || PRESETS.loan;
+        currentMode = cfg.id;
+        stopHindiAudio();
+
+        // Update visual active state on all 3 scenario cards
+        presetCards.forEach((card) => {
+          const isSelected = card.dataset.preset === cfg.id;
+          const badge = card.querySelector('.preset-status-badge');
+          if (isSelected) {
+            card.className =
+              'preset-card text-left p-3.5 rounded-xl border-2 border-slate-900 bg-slate-900/5 transition hover:border-slate-700 flex flex-col justify-between shadow-sm';
+            if (badge) {
+              badge.textContent = 'Selected';
+              badge.className =
+                'preset-status-badge text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-white';
+            }
+          } else {
+            card.className =
+              'preset-card text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white transition hover:border-slate-400 flex flex-col justify-between';
+            if (badge) {
+              badge.textContent = 'Tap to Select';
+              badge.className =
+                'preset-status-badge text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600';
+            }
+          }
+        });
+
+        // Update scenario tag and sliders
+        scenarioTag.textContent = cfg.tag;
+        amountLabel.textContent = cfg.amountLabel;
+        amountSlider.min = cfg.amountMin;
+        amountSlider.max = cfg.amountMax;
+        amountSlider.step = cfg.amountStep;
+        amountSlider.value = cfg.defaultAmount;
+
+        triggerLabel.textContent = cfg.triggerLabel;
+        triggerSlider.min = cfg.triggerMin;
+        triggerSlider.max = cfg.triggerMax;
+        triggerSlider.step = cfg.triggerStep;
+        triggerSlider.value = cfg.defaultTrigger;
+        triggerRangeTicks.innerHTML = cfg.triggerTicks.map((t) => `<span>${t}</span>`).join('');
+
+        // Update preview text & red flag list
+        updateClausePreview(customTextOverride || cfg.rawText);
+        renderRedFlags(cfg.redFlags);
+        recalculateSimulation();
+      }
+
+      function renderRedFlags(flags) {
+        redFlagsList.innerHTML = flags
+          .map(
+            (f) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <div class="w-6 h-6 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">!</div>
+            <div class="space-y-1">
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900">${f.title}</h4>
+              <p class="text-xs text-slate-600">${f.en}</p>
+              <p class="hindi-text text-xs font-semibold text-amber-950 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200">
+                ${f.hi}
+              </p>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      // =========================================================================
+      // 5. DETERMINISTIC FINANCIAL FORMULA ENGINE (SLIDER RECALCULATION)
+      // =========================================================================
+      function recalculateSimulation() {
+        const amount = Number(amountSlider.value);
+        const trigger = Number(triggerSlider.value);
+        amountDisplay.textContent = formatINR(amount);
+
+        if (currentMode === 'loan') {
+          triggerDisplay.textContent = `${trigger} Missed EMI${trigger === 1 ? '' : 's'}`;
+
+          const normalInterest = amount * 0.18;
+          const bestTotal = amount + normalInterest;
+          const monthlyEmi = bestTotal / 12;
+
+          let overdueBalance = 0;
+          let compoundingPenalty = 0;
+          for (let m = 1; m <= trigger; m++) {
+            overdueBalance += monthlyEmi;
+            const monthFine = overdueBalance * 0.03;
+            compoundingPenalty += monthFine;
+            overdueBalance += monthFine;
+          }
+          const bounceFees = trigger * 750;
+          const extraHiddenLoss = compoundingPenalty + bounceFees;
+          const worstTotal = bestTotal + extraHiddenLoss;
+
+          bestCaseAmount.textContent = formatINR(bestTotal);
+          bestCaseDesc.textContent = `Total payout if all 12 EMIs (${formatINR(monthlyEmi)}/mo) are paid on time without delay.`;
+          bestCaseSubLabel.textContent = 'Normal Interest Cost:';
+          bestCaseSubValue.textContent = formatINR(normalInterest);
+
+          worstCaseBadge.textContent = trigger === 0 ? 'NO DELAY' : 'DEBT TRAP';
+          worstCaseAmount.textContent = formatINR(worstTotal);
+          worstCaseDesc.innerHTML =
+            trigger === 0
+              ? `Slide "Missed EMIs" above 0 to simulate how late penalties snowball.`
+              : `Missing ${trigger} EMI${trigger > 1 ? 's' : ''} triggers 3% monthly compounding penalty (${formatINR(compoundingPenalty)}) + ${formatINR(bounceFees)} bounce fee.`;
+          worstCaseLossLabel.textContent = 'Extra Hidden Loss:';
+          worstCaseLossValue.textContent = formatINR(extraHiddenLoss);
+
+          currentHindiScript =
+            trigger === 0
+              ? `अगर आप ${formatINR(amount)} का यह लोन लेते हैं और सभी 12 किस्तें समय पर भरते हैं, तो आपको कुल ${formatINR(bestTotal)} चुकाने होंगे और कोई एक्स्ट्रा पेनल्टी नहीं लगेगी।`
+              : `ध्यान दें: ${formatINR(amount)} के इस लोन में अगर आपकी ${trigger} किस्तें भी छूट गईं, तो हर महीने पेनल्टी पर पेनल्टी और ₹750 बाउंस चार्ज जुड़कर आपको ${formatINR(extraHiddenLoss)} का एक्स्ट्रा नुकसान होगा—यानी कुल ${formatINR(worstTotal)} भरने पड़ेंगे। साइन करने से पहले सोचें।`;
+
+        } else if (currentMode === 'fund') {
+          triggerDisplay.textContent = `Exit at Month ${trigger}`;
+
+          // 3-year disciplined holding vs early redemption with 1.5% exit load + 8% lock-in penalty
+          const disciplinedValue = amount * Math.pow(1.11, 3);
+          const netGain = disciplinedValue - amount;
+
+          const interimValue = amount * Math.pow(1.08, trigger / 12);
+          const exitLoad = trigger <= 12 ? interimValue * 0.015 : 0;
+          const lockInPenalty = trigger < 36 ? interimValue * 0.08 : 0;
+          const totalDeduction = exitLoad + lockInPenalty;
+          const netPayout = Math.max(0, interimValue - totalDeduction);
+
+          bestCaseAmount.textContent = formatINR(disciplinedValue);
+          bestCaseDesc.textContent = `Estimated value if held for the full 3-year (36-month) period without early exit.`;
+          bestCaseSubLabel.textContent = '3-Year Estimated Gain:';
+          bestCaseSubValue.textContent = `+ ${formatINR(netGain)}`;
+
+          worstCaseBadge.textContent = trigger < 36 ? 'LOCK-IN PENALTY' : 'COMPLETED';
+          worstCaseAmount.textContent = formatINR(netPayout);
+          worstCaseDesc.innerHTML =
+            trigger < 36
+              ? `Withdrawing at Month ${trigger} deducts ${trigger <= 12 ? '1.5% exit load + ' : ''}8% early lock-in penalty (${formatINR(totalDeduction)} lost).`
+              : `Full 36-month lock-in completed — zero exit load or lock-in penalty.`;
+          worstCaseLossLabel.textContent = 'Extra Hidden Loss:';
+          worstCaseLossValue.textContent = formatINR(totalDeduction);
+
+          currentHindiScript =
+            trigger < 36
+              ? `सावधान रहें: इस स्कीम में आपका ${formatINR(amount)} पूरे 3 साल के लिए लॉक है। अगर इमरजेंसी में आपने ${trigger} महीने में ही अपना पैसा निकाला, तो एग्जिट लोड और पेनल्टी कटकर हाथ में सिर्फ ${formatINR(netPayout)} आएंगे—यानी ${formatINR(totalDeduction)} का एक्स्ट्रा नुकसान।`
+              : `अगर आप पूरे 36 महीने रुकते हैं, तो बिना किसी पेनल्टी के आपका ${formatINR(amount)} बढ़कर लगभग ${formatINR(disciplinedValue)} हो सकता है।`;
+
+        } else if (currentMode === 'scam') {
+          triggerDisplay.textContent = `${trigger}x Leverage`;
+
+          const realisticYearlyValue = amount * 1.08;
+          const vipFee = 4999;
+          // A 10% market swing multiplied by leverage wipes out capital
+          const wipeoutPercent = Math.min(100, trigger * 10);
+          const capitalLost = amount * (wipeoutPercent / 100);
+          const totalLoss = capitalLost + vipFee;
+          const remainingBalance = Math.max(0, amount - capitalLost);
+
+          bestCaseAmount.textContent = formatINR(realisticYearlyValue);
+          bestCaseDesc.textContent = `Realistic 1-year growth in safe, regulated savings—not fake "40% weekly" claims.`;
+          bestCaseSubLabel.textContent = 'Safe Annual Return:';
+          bestCaseSubValue.textContent = `+ ${formatINR(amount * 0.08)}`;
+
+          worstCaseBadge.textContent = 'SCAM WIPEOUT';
+          worstCaseAmount.textContent = formatINR(remainingBalance);
+          worstCaseDesc.innerHTML = `At ${trigger}x leverage, a single 10% market drop wipes out ${wipeoutPercent}% (${formatINR(capitalLost)}) + ₹4,999 fake VIP fee.`;
+          worstCaseLossLabel.textContent = 'Extra Hidden Loss:';
+          worstCaseLossValue.textContent = formatINR(totalLoss);
+
+          currentHindiScript =
+            `बड़ा अलर्ट: टेलीग्राम पर हर हफ्ते 40% पक्का मुनाफ़ा दिखाने वाले ये स्क्रीनशॉट नकली होते हैं। अगर आप इनके कहने पर ${trigger} गुना उधार लेकर ${formatINR(amount)} लगाते हैं, तो बाज़ार के सिर्फ 10% उल्टा घूमते ही आपके ${formatINR(totalLoss)} डूब जाएंगे। ऐसे फर्जी टिप्स से अपनी मेहनत की कमाई बचाएं।`;
+        }
+
+        hindiSpeechText.textContent = `“${currentHindiScript}”`;
+      }
+
+      // =========================================================================
+      // 6. KEYWORD DETECTION FOR PASTED OR OCR-SCANNED TEXT
+      // =========================================================================
+      function classifyAndAnalyzeText(rawText) {
+        const cleaned = rawText.trim();
+        if (!cleaned) {
+          showToast('Please enter or scan some financial text first.');
+          return;
+        }
+
+        const lower = cleaned.toLowerCase();
+
+        // Detect category from financial keywords
+        let detectedCategory = 'loan';
+        if (
+          lower.includes('telegram') ||
+          lower.includes('guaranteed') ||
+          lower.includes('f&o') ||
+          lower.includes('leverage') ||
+          lower.includes('banknifty') ||
+          lower.includes('weekly return')
+        ) {
+          detectedCategory = 'scam';
+        } else if (
+          lower.includes('exit load') ||
+          lower.includes('lock-in') ||
+          lower.includes('lock in') ||
+          lower.includes('mutual fund') ||
+          lower.includes('elss') ||
+          lower.includes('redemption')
+        ) {
+          detectedCategory = 'fund';
+        }
+
+        // Extract any rupee amount mentioned (e.g., Rs 50,000 or ₹1,00,000)
+        const amtMatch = cleaned.replace(/,/g, '').match(/(?:rs\.?|inr|₹)\s*(\d{4,7})/i);
+        const extractedAmt = amtMatch
+          ? Math.min(500000, Math.max(10000, parseInt(amtMatch[1], 10)))
+          : null;
+
+        selectPreset(detectedCategory, cleaned);
+
+        if (extractedAmt) {
+          amountSlider.value = extractedAmt;
+          recalculateSimulation();
+        }
+
+        // Build custom keyword-specific red flag cards if relevant terms appear
+        const customFlags = [];
+        if (/penal|penalty|late|overdue|compounding|interest/i.test(cleaned)) {
+          customFlags.push({
+            title: 'Penal Interest / Late Payment Clause Detected',
+            en: 'This text contains penalty charges that compound when an installment is delayed.',
+            hi: 'इस कागज़ में किस्त देर से भरने पर एक्स्ट्रा पेनल्टी और ब्याज जुड़ने की शर्त छिपी है।'
+          });
+        }
+        if (/bounce|ecs|nach/i.test(cleaned)) {
+          customFlags.push({
+            title: 'Auto-Debit Bounce Fee Detected',
+            en: 'Failed bank auto-debits trigger extra bounce charges every month.',
+            hi: 'खाते में पैसे कम होने पर हर बार अलग से बाउंस चार्ज कटेगा।'
+          });
+        }
+        if (/exit load|lock-in|lock in|elss|redemption/i.test(cleaned)) {
+          customFlags.push({
+            title: 'Exit Load & Lock-In Restriction Detected',
+            en: 'Early withdrawal before the lock-in period cuts a percentage of your money.',
+            hi: 'तय समय से पहले अपना पैसा निकालने पर एग्जिट लोड और पेनल्टी कटेगी।'
+          });
+        }
+        if (/guaranteed|telegram|leverage|f&o|sure-shot/i.test(cleaned)) {
+          customFlags.push({
+            title: 'High-Risk Leverage / Guaranteed Return Scam Signal',
+            en: 'Promises of guaranteed F&O profits are fraudulent and can wipe out your capital.',
+            hi: 'पक्के मुनाफ़े का वादा झूठा है—ज़्यादा लेवरेज पर आपकी पूरी रकम डूब सकती है।'
+          });
+        }
+
+        if (customFlags.length > 0) {
+          renderRedFlags(customFlags);
+        }
+
+        showToast('Fine print translated & rupee risk simulated!');
+      }
+
+      // =========================================================================
+      // 7. BROWSER OCR IMAGE UPLOAD (TESSERACT.JS V5)
+      // =========================================================================
+      async function handleImageUpload(file) {
+        if (!file) return;
+
+        // Show thumbnail immediately
+        ocrFileName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          ocrImageThumb.src = e.target.result;
+          ocrImagePreviewBox.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+
+        ocrProgressBox.classList.remove('hidden');
+        ocrResultBox.classList.add('hidden');
+        ocrProgressBar.style.width = '12%';
+        ocrPercentText.textContent = '12%';
+        ocrStatusText.textContent = 'Starting on-device OCR engine...';
+
+        try {
+          if (typeof Tesseract === 'undefined') {
+            throw new Error('OCR library offline');
+          }
+
+          const worker = await Tesseract.createWorker('eng', 1, {
+            logger: (m) => {
+              if (m.status === 'recognizing text') {
+                const pct = Math.max(15, Math.round(m.progress * 100));
+                ocrProgressBar.style.width = `${pct}%`;
+                ocrPercentText.textContent = `${pct}%`;
+                ocrStatusText.textContent = 'Scanning fine print locally...';
+              }
+            }
+          });
+
+          const { data } = await worker.recognize(file);
+          await worker.terminate();
+
+          ocrProgressBox.classList.add('hidden');
+          const extracted = (data && data.text ? data.text : '').replace(/\s+/g, ' ').trim();
+
+          if (extracted.length < 8) {
+            showToast('Image text was too blurry to read. Try a clearer photo or use Paste Fine Print.');
+            return;
+          }
+
+          ocrExtractedText.value = extracted;
+          ocrResultBox.classList.remove('hidden');
+          classifyAndAnalyzeText(extracted);
+        } catch (err) {
+          ocrProgressBox.classList.add('hidden');
+          showToast('OCR unavailable offline or image unreadable — switch to "Paste Fine Print" to test.');
+        }
+      }
+
+      // =========================================================================
+      // 8. SPOKEN HINDI WEB SPEECH API (hi-IN)
+      // =========================================================================
+      function resetAudioUI() {
+        isSpeaking = false;
+        waveformBox.classList.remove('speaking');
+        playIcon.setAttribute('data-lucide', 'play');
+        playBtnLabel.textContent = 'सुनें (Listen in Simple Hindi)';
+        stopHindiBtn.classList.add('hidden');
+        voiceStatusBadge.innerHTML =
+          '<i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Simple Hindi Voice (hi-IN)';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function stopHindiAudio() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        resetAudioUI();
+      }
+
+      function toggleHindiAudio() {
+        if (isSpeaking) {
+          stopHindiAudio();
+          return;
+        }
+
+        if (!('speechSynthesis' in window)) {
+          showToast('Voice playback is not supported on this browser — read the Hindi summary above.');
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(currentHindiScript);
+        utterance.lang = 'hi-IN';
+        utterance.rate = 0.94;
+        utterance.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const hindiVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes('hi'));
+        if (hindiVoice) {
+          utterance.voice = hindiVoice;
+        }
+
+        utterance.onstart = () => {
+          isSpeaking = true;
+          waveformBox.classList.add('speaking');
+          playIcon.setAttribute('data-lucide', 'volume-2');
+          playBtnLabel.textContent = 'बोल रहा है... (Speaking Hindi)';
+          stopHindiBtn.classList.remove('hidden');
+          voiceStatusBadge.innerHTML =
+            '<i data-lucide="radio" class="w-3.5 h-3.5 text-amber-400"></i> Playing Hindi Voice';
+          if (window.lucide) lucide.createIcons();
+        };
+
+        utterance.onend = () => resetAudioUI();
+        utterance.onerror = () => {
+          resetAudioUI();
+          showToast('Hindi TTS voice pack not installed on this device — read the Hindi box above.');
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+
+      // =========================================================================
+      // 9. CLEAN EVENT LISTENER WIRING (ZERO INLINE ONCLICK HANDLERS)
+      // =========================================================================
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      presetCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          selectPreset(card.dataset.preset);
+        });
+      });
+
+      privacyToggle.addEventListener('change', () => {
+        piiBadge.textContent = privacyToggle.checked ? 'PII Auto-Masking: ON' : 'PII Auto-Masking: OFF';
+        piiBadge.className = privacyToggle.checked
+          ? 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200'
+          : 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+        updateClausePreview(currentRawText);
+      });
+
+      amountSlider.addEventListener('input', recalculateSimulation);
+      triggerSlider.addEventListener('input', recalculateSimulation);
+
+      ocrFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleImageUpload(file);
+      });
+
+      reanalyzeOcrBtn.addEventListener('click', () => {
+        classifyAndAnalyzeText(ocrExtractedText.value);
+      });
+
+      analyzeCustomBtn.addEventListener('click', () => {
+        classifyAndAnalyzeText(customFinePrint.value);
+      });
+
+      playHindiBtn.addEventListener('click', toggleHindiAudio);
+      stopHindiBtn.addEventListener('click', stopHindiAudio);
+
+      // Initialize icons and default Loan scenario on load
+      if (window.lucide) lucide.createIcons();
+      selectPreset('loan');
+    });
+  </script>
+</body>
+</html>
+```
